@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8e9ed">
+  <title>A Little Something I Want to Tell You</title>
+  <style>
+    :root { --rose:#bd7185; --ink:#493b42; --paper:#fffaf8; --muted:#8a747d; }
+    * { box-sizing: border-box; }
+    body {
+      margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
+      color:var(--ink); font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at top left,#fff7f4,transparent 45%),
+                  linear-gradient(145deg,#f7e5e9,#f4edf0 55%,#f9eee8);
+    }
+    .card {
+      width:min(100%,560px); padding:clamp(28px,7vw,54px); text-align:center;
+      background:rgba(255,250,248,.92); border:1px solid #fff;
+      border-radius:26px; box-shadow:0 18px 55px rgba(104,67,80,.13);
+      animation: rise .8s ease both;
+    }
+    .eyebrow { color:var(--rose); letter-spacing:.2em; text-transform:uppercase; font:11px Arial,sans-serif; }
+    h1 { font-size:clamp(2rem,7vw,3rem); font-weight:normal; line-height:1.12; margin:18px 0; }
+    .heart { color:var(--rose); font-size:25px; margin:10px 0 20px; }
+    p { font-size:1.08rem; line-height:1.8; margin:15px 0; }
+    .signature { color:var(--muted); font-style:italic; margin-top:25px; }
+    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:28px; }
+    button {
+      border:0; border-radius:999px; padding:13px 20px; cursor:pointer;
+      font:14px Arial,sans-serif; transition:transform .18s, background .18s;
+    }
+    button:hover { transform:translateY(-2px); }
+    .primary { color:white; background:var(--rose); }
+    .secondary { color:var(--ink); background:#f2e5e8; }
+    #reply { min-height:54px; margin-top:22px; color:var(--rose); font-style:italic; line-height:1.6; }
+    footer { margin-top:22px; color:#a28e95; font:11px Arial,sans-serif; }
+    @keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+    .message-page { display:none; min-height:245px; animation: pageIn .35s ease both; }
+    .message-page.active { display:block; }
+    .message-page h2 { color:var(--rose); font-size:1.45rem; font-weight:normal; margin:5px 0 15px; }
+    .message-page p { margin:0 auto; }
+    .page-count { color:#b69aa4; font:12px Arial,sans-serif; letter-spacing:.12em; margin:0 0 13px; }
+    .page-count span { color:#cbb9bf; }
+    .progress { height:4px; background:#f0e2e6; border-radius:9px; overflow:hidden; margin:22px auto 15px; max-width:250px; }
+    .progress span { display:block; width:14.285%; height:100%; background:var(--rose); border-radius:9px; transition:width .3s ease; }
+    .page-actions { display:flex; justify-content:center; gap:10px; }
+    .page-actions button { min-width:112px; }
+    button:disabled { opacity:.4; cursor:not-allowed; transform:none; }
+    .final-actions { display:none; }
+    .final-actions.visible { display:block; animation:pageIn .35s ease both; }
+    .final-question { color:var(--muted); font-size:.98rem; }
+    @keyframes pageIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">A message from me to you</div>
+    <div class="heart">♡</div>
+    <h1>There's something I've been meaning to tell you.</h1>
+
+    <section class="message-page active" data-page="0">
+      <div class="page-count">1 <span>/ 7</span></div>
+      <h2>A little confession…</h2>
+      <p>The truth is, I've liked you before. I wanted to confess my feelings back then, but before I could gather enough courage to tell you, someone had already made their intentions known to you. I guess I missed my opportunity, and I kept those feelings to myself.</p>
+    </section>
+    <section class="message-page" data-page="1">
+      <div class="page-count">2 <span>/ 7</span></div>
+      <h2>But I'm still here</h2>
+      <p>But here I am, still wanting to take that chance.</p>
+    </section>
+    <section class="message-page" data-page="2">
+      <div class="page-count">3 <span>/ 7</span></div>
+      <h2>My intentions</h2>
+      <p>I don't know how things will turn out, and I'm not expecting you to feel the same way just because I'm finally telling you this. But I want you to know that my intentions are genuine.</p>
+    </section>
+    <section class="message-page" data-page="3">
+      <div class="page-count">4 <span>/ 7</span></div>
+      <h2>I want to know you</h2>
+      <p>I don't just want to confess and leave things at that. I actually want to pursue you, get to know you beyond what I already know, understand the little things about you, and discover the person you are.</p>
+    </section>
+    <section class="message-page" data-page="4">
+      <div class="page-count">5 <span>/ 7</span></div>
+      <h2>No need to rush</h2>
+      <p>I'm not asking you to rush into anything. I'd rather take things slowly and let my intentions speak through my actions rather than make promises I haven't proven.</p>
+    </section>
+    <section class="message-page" data-page="5">
+      <div class="page-count">6 <span>/ 7</span></div>
+      <h2>This time</h2>
+      <p>I know I wasn't able to tell you how I felt before, but this time, I don't want to leave my feelings unspoken.</p>
+    </section>
+    <section class="message-page" data-page="6">
+      <div class="page-count">7 <span>/ 7</span></div>
+      <h2>One chance?</h2>
+      <p>If you'll allow me, I'd genuinely love the opportunity to court you and get to know you in a more meaningful way.</p>
+    </section>
+
+    <div class="signature">— From someone who wanted to be honest</div>
+
+    <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
+    <div class="page-actions">
+      <button class="secondary" id="back-btn" onclick="changePage(-1)" disabled>♡ Back</button>
+      <button class="primary" id="next-btn" onclick="changePage(1)">Next ♡</button>
+    </div>
+    <div class="final-actions" id="final-actions">
+      <p class="final-question">Thank you for reading all of this. Whatever you feel, I'll respect it. ♡</p>
+      <div class="actions">
+        <button class="primary" onclick="showReply('I’d be open to talking. Let’s take it one step at a time. ♡')">I'd like to talk</button>
+        <button class="secondary" onclick="showReply('Of course. Take all the time you need. No pressure at all.')">I need some time</button>
+        <button class="secondary" onclick="showReply('Thank you for being honest with me. I’ll respect how you feel.')">I don't feel the same</button>
+      </div>
+    </div>
+    <div id="reply" aria-live="polite"></div>
+    <footer>Made with honesty, and no expectations.</footer>
+  </main>
+  <script>
+    const pages = Array.from(document.querySelectorAll('.message-page'));
+    let currentPage = 0;
+
+    function renderPage() {
+      pages.forEach((page, index) => page.classList.toggle('active', index === currentPage));
+      document.getElementById('back-btn').disabled = currentPage === 0;
+      const next = document.getElementById('next-btn');
+      const final = currentPage === pages.length - 1;
+      next.textContent = final ? 'Read again ♡' : 'Next ♡';
+      document.getElementById('final-actions').classList.toggle('visible', final);
+      document.getElementById('progress-fill').style.width = `${((currentPage + 1) / pages.length) * 100}%`;
+      document.getElementById('reply').textContent = '';
+    }
+
+    function changePage(direction) {
+      if (currentPage === pages.length - 1 && direction === 1) {
+        currentPage = 0;
+      } else {
+        currentPage = Math.max(0, Math.min(pages.length - 1, currentPage + direction));
+      }
+      renderPage();
+    }
+
+    function showReply(message) {
+      document.getElementById('reply').textContent = message;
+    }
+    renderPage();
+  </script>
+</body>
+</html>
